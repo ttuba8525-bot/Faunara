@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAUNARA Main Interface</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="jungle-bg">
+  <!-- Animated Background Animals -->
+  <div class="animal animal-1">🐾</div>
+  <div class="animal animal-2">🦁</div>
+  <div class="animal animal-3">🐘</div>
+  <div class="animal animal-4">🦒</div>
+  <div class="animal animal-5">🐵</div>
+  <div class="animal animal-6">🦓</div>
+  <div class="animal animal-7">🐻</div>
+  <div class="animal animal-8">🦜</div>
+
+  <h1 class="main-title" id="mode-title">FAUNARA</h1>
+  <div id="instruction-bar" class="center-ins"></div>
+
+  <!-- Image Classifier Section -->
+  <div id="image-mode" style="display:none">
+    <div id="img-btn-row">
+      <button id="img-upload-btn"><span class="icon">📤</span> Upload Image</button>
+      <button id="img-capture-btn"><span class="icon">📸</span> Capture Image</button>
+    </div>
+    <input type="file" id="img-upload" accept="image/*" style="display:none">
+    <video id="camera-stream" width="220" height="140" autoplay style="display:none;"></video>
+    <canvas id="camera-canvas" width="220" height="140" style="display:none;"></canvas>
+    <div id="img-preview"></div>
+    <div style="text-align: center; margin: 35px 0;">
+      <button id="img-submit-btn">Submit</button>
+    </div>
+    <div id="classification-result"></div>
+  </div>
+
+  <!-- Feature (Attribute) Classifier Section -->
+  <div id="feature-mode" style="display:none;">
+    <div style="display: flex; justify-content: center; width: 100%;">
+      <form id="feature-form">
+        <table class="feature-table">
+<tr><td>Hair</td><td><select name="hair"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Feathers</td><td><select name="feathers"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Eggs</td><td><select name="eggs"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Milk</td><td><select name="milk"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Airborne</td><td><select name="airborne"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Aquatic</td><td><select name="aquatic"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Predator</td><td><select name="predator"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Toothed</td><td><select name="toothed"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Backbone</td><td><select name="backbone"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Breathes</td><td><select name="breathes"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Venomous</td><td><select name="venomous"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Fins</td><td><select name="fins"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Legs</td><td><input type="number" name="legs" min="0" max="20" required></td></tr>
+<tr><td>Tail</td><td><select name="tail"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Domestic</td><td><select name="domestic"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+<tr><td>Cat Size</td><td><select name="catsize"><option value="1">Yes</option><option value="0">No</option></select></td></tr>
+</table>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <button type="submit" id="feature-submit-btn">Submit</button>
+        </div>
+      </form>
+    </div>
+    <div id="feature-result"></div>
+    <div style="text-align: center; margin: 20px 0;">
+      <button class="exit-btn" style="display:none;">Exit</button>
+    </div>
+  </div>
+
+  <!-- Improve Faunara Section -->
+  <div id="improve-mode" style="display:none;">
+    <div style="display: flex; justify-content: center; width: 100%;">
+      <form id="improve-form">
+        <table class="improve-table">
+          <tr>
+            <td>Animal Image</td>
+            <td>
+              <input type="file" name="image" accept="image/*" id="improve-img-inp">
+              <div id="improve-img-preview"></div>
+            </td>
+          </tr>
+          <tr>
+            <td>Name</td>
+            <td>
+              <input name="name" id="improve-name-inp" required>
+            </td>
+          </tr>
+
+        </table>
+        <div style="text-align: center; margin-top: 30px;">
+          <button type="submit" id="improve-submit-btn">Submit</button>
+        </div>
+      </form>
+    </div>
+    <div id="improve-result"></div>
+    <div style="text-align: center; margin: 20px 0;">
+      <button class="exit-btn" style="display:none;">Exit</button>
+    </div>
+  </div>
+
+  <!-- Result Popup Modal -->
+  <div id="result-popup" style="display:none;">
+    <div class="popup-overlay"></div>
+    <div class="popup-content">
+      <h2>Classification Successful!</h2>
+      <div class="popup-body">
+        <div class="popup-image-container">
+          <img id="popup-image" src="" alt="Uploaded animal">
+        </div>
+        <div class="popup-info">
+          <h3 id="popup-name"></h3>
+          <p><strong>Habitat:</strong> <span id="popup-habitat"></span></p>
+          <p><strong>Facts:</strong> <span id="popup-facts"></span></p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 25px;">
+        <button class="exit-btn" id="popup-exit-btn">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

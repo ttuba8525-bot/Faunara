@@ -1,0 +1,680 @@
+/* Tailwind CSS import (to be processed via Tailwind CLI/build) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body.jungle-bg {
+  background: linear-gradient(120deg, #3e6847 40%, #a6854b 100%);
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  position: relative;
+  overflow-x: hidden;
+}
+.container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding-top: 40px;
+  position: relative;
+  z-index: 10;
+}
+.main-title {
+  text-align: center;
+  font-weight: bold;
+  color: #3b240c;
+  margin-bottom: 56px;
+  font-size: 3.0rem;
+  letter-spacing: 1px;
+  animation: float 3s ease-in-out infinite;
+  position: relative;
+  z-index: 10;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+#instruction-bar {
+  text-align:center;
+  font-size: 1.4rem;
+  color: #2f2e25;
+  margin-bottom: 48px;
+  margin-top: 20px;
+  position: relative;
+  z-index: 10;
+}
+.option-row {
+  display: flex;
+  justify-content: center;
+  gap: 54px;
+  margin-bottom: 28px;
+}
+.option-block {
+  background: rgba(255,255,255,0.95);
+  border-radius: 30px;
+  padding: 58px 48px 48px 48px;
+  min-width: 270px;
+  text-align: center;
+  font-size: 1.36rem;
+  font-weight: 700;
+  color: #4c3625;
+  cursor: pointer;
+  box-shadow: 0 2px 18px 0 #36491c3a;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  z-index: 10;
+}
+.option-block:hover {
+  transform: scale(1.09) translateY(-5px);
+  background: #e5faf1;
+  box-shadow: 0 6px 30px 0 #36491c54;
+}
+.icon {
+  display: block;
+  font-size: 3.2em;
+  margin: 24px 0 0 0;
+  color: #5d7736;
+}
+.center-ins {
+  text-align: center;
+  margin-top: 48px;
+  font-size: 1.15em;
+  color: #214619;
+}
+
+/* --- Image Classifier Buttons --- */
+#image-mode {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+#img-btn-row {
+  display: flex;
+  justify-content: center;
+  gap: 45px;
+  margin-bottom: 30px;
+}
+#image-mode button, #image-mode input[type="file"] {
+  padding: 48px 0 0 0;
+  width: 220px;
+  height: 170px;
+  background: #fff;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 2px 18px #0002;
+  margin: 0;
+  font-size: 1.7em;
+  font-weight: 600;
+  transition: box-shadow 0.2s, transform 0.12s;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  color: #3b240c;
+}
+#image-mode button span.icon {
+  font-size: 2.85em;
+  margin-top: -20px;
+}
+#img-btn-row button:hover {
+  background: #ede5cf;
+  box-shadow: 0 6px 20px #645b2a38;
+  transform: scale(1.13);
+}
+#img-submit-btn {
+  display: block !important;
+  margin: 35px auto 0 auto !important;
+  width: 100px !important;
+  height: 36px !important;
+  font-size: 0.95em !important;
+  font-weight: 700 !important;
+  background: #5e4a2e !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1.5px 9px #0001 !important;
+  border: none !important;
+  transition: background 0.15s !important;
+  text-align: center !important;
+  padding: 0 !important;
+}
+#img-submit-btn:hover {
+  background: #92733c !important;
+  color: #eee !important;
+}
+
+.exit-btn {
+  display: block !important;
+  margin: 20px auto 0 auto !important;
+  width: 100px !important;
+  height: 36px !important;
+  font-size: 0.95em !important;
+  font-weight: 700 !important;
+  background: #5e4a2e !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1.5px 9px #0001 !important;
+  border: none !important;
+  transition: background 0.15s !important;
+  text-align: center !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+}
+.exit-btn:hover {
+  background: #92733c !important;
+  color: #eee !important;
+}
+
+/* Result Popup Modal */
+#result-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.popup-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+.popup-content {
+  position: relative;
+  background: linear-gradient(135deg, #f5f5dc 0%, #e8dcc0 100%);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  z-index: 1001;
+  border: 3px solid #5e4a2e;
+}
+.popup-content h2 {
+  text-align: center;
+  color: #3b240c;
+  font-size: 2em;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+.popup-body {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.popup-image-container {
+  flex-shrink: 0;
+}
+.popup-image-container img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid #5e4a2e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.popup-info {
+  flex: 1;
+}
+.popup-info h3 {
+  color: #3b240c;
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+.popup-info p {
+  color: #4c3625;
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.popup-info strong {
+  color: #3b240c;
+  font-weight: 700;
+}
+
+/* Feature Classifier Styles */
+#feature-mode {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+#feature-form {
+  display: inline-block;
+  margin: 0 auto;
+  text-align: left;
+}
+.feature-table {
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 20px 25px;
+  font-size: 1.2em;
+}
+.feature-table td {
+  padding: 12px 8px;
+  color: #3b240c;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+.feature-table td:first-child {
+  text-align: right;
+  padding-right: 25px;
+  min-width: 180px;
+}
+.feature-table input[type="number"],
+.feature-table input[type="text"],
+.feature-table input[name="habitat"],
+.feature-table input[name="legs"],
+.feature-table select {
+  width: 250px !important;
+  height: 45px !important;
+  padding: 10px 14px !important;
+  font-size: 0.95em !important;
+  border: 2px solid #5e4a2e !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  color: #3b240c !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+.feature-table input:focus,
+.feature-table select:focus {
+  outline: none;
+  border-color: #92733c;
+  box-shadow: 0 0 0 3px rgba(94, 74, 46, 0.2);
+}
+#feature-submit-btn {
+  width: 140px;
+  height: 50px;
+  font-size: 1.05em;
+  font-weight: 700;
+  background: #5e4a2e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s, transform 0.1s;
+}
+#feature-submit-btn:hover {
+  background: #92733c;
+  transform: scale(1.05);
+}
+#feature-result {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 1.3em;
+  color: #3b240c;
+  font-weight: bold;
+}
+
+/* Improve Faunara (Learning Mode) Styles */
+#improve-mode {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+#improve-form {
+  display: inline-block;
+  margin: 0 auto;
+  text-align: left;
+}
+.improve-table {
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 20px 25px;
+  font-size: 1.2em;
+}
+.improve-table td {
+  padding: 12px 8px;
+  color: #3b240c;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+.improve-table td:first-child {
+  text-align: right;
+  padding-right: 25px;
+  min-width: 180px;
+}
+.improve-table input[type="number"],
+.improve-table input[type="text"],
+.improve-table input[type="file"],
+.improve-table input[name="name"],
+.improve-table input[name="habitat"],
+.improve-table input[name="facts"],
+.improve-table input[name="legs"],
+.improve-table select {
+  width: 250px !important;
+  height: 45px !important;
+  padding: 10px 14px !important;
+  font-size: 0.95em !important;
+  border: 2px solid #5e4a2e !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  color: #3b240c !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+.improve-table input[type="file"] {
+  padding: 8px 14px !important;
+  cursor: pointer;
+}
+.improve-table input:focus,
+.improve-table select:focus {
+  outline: none;
+  border-color: #92733c;
+  box-shadow: 0 0 0 3px rgba(94, 74, 46, 0.2);
+}
+#improve-img-preview {
+  margin-top: 10px;
+}
+#improve-img-preview img {
+  max-width: 150px;
+  max-height: 150px;
+  border-radius: 8px;
+  border: 2px solid #5e4a2e;
+}
+#improve-submit-btn {
+  width: 140px;
+  height: 50px;
+  font-size: 1.05em;
+  font-weight: 700;
+  background: #5e4a2e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s, transform 0.1s;
+}
+#improve-submit-btn:hover {
+  background: #92733c;
+  transform: scale(1.05);
+}
+#improve-result {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 1.3em;
+  color: #3b240c;
+  font-weight: bold;
+}
+
+/* Animated Background Animals */
+.animal {
+  position: fixed;
+  font-size: 3.5em;
+  opacity: 0.3;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.animal-1 {
+  top: 10%;
+  left: 5%;
+  animation: floatUpDown 4s ease-in-out infinite;
+}
+
+.animal-2 {
+  top: 15%;
+  right: 8%;
+  animation: floatDownUp 5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.animal-3 {
+  bottom: 20%;
+  left: 3%;
+  animation: floatUpDown 6s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.animal-4 {
+  bottom: 15%;
+  right: 5%;
+  animation: floatDownUp 4.5s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+.animal-5 {
+  top: 50%;
+  left: 2%;
+  animation: bounce 3s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+.animal-6 {
+  top: 45%;
+  right: 3%;
+  animation: bounce 3.5s ease-in-out infinite;
+  animation-delay: 0.8s;
+}
+
+.animal-7 {
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: floatUpDown 5.5s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+.animal-8 {
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: floatDownUp 4s ease-in-out infinite;
+  animation-delay: 0.7s;
+}
+
+@keyframes floatUpDown {
+  0%, 100% {
+    transform: translateY(0px) translateX(0);
+  }
+  25% {
+    transform: translateY(-25px) translateX(10px);
+  }
+  50% {
+    transform: translateY(-15px) translateX(-5px);
+  }
+  75% {
+    transform: translateY(-30px) translateX(5px);
+  }
+}
+
+@keyframes floatDownUp {
+  0%, 100% {
+    transform: translateY(0px) translateX(0);
+  }
+  25% {
+    transform: translateY(20px) translateX(-10px);
+  }
+  50% {
+    transform: translateY(10px) translateX(5px);
+  }
+  75% {
+    transform: translateY(25px) translateX(-5px);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1);
+  }
+}
+
+/* Keep old corner images for backward compatibility */
+body::before, body::after {
+  content: '';
+  position: absolute;
+  width: 90px; height: 90px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.2;
+  z-index: 1;
+  pointer-events: none;
+}
+body::before {
+  left: 20px; top: 20px;
+  background-image: url('https://cdn-icons-png.flaticon.com/512/616/616408.png');
+  animation: floatUpDown 4s ease-in-out infinite;
+}
+body::after {
+  right: 20px; bottom: 18px;
+  background-image: url('https://cdn-icons-png.flaticon.com/512/616/616408.png');
+  transform: scaleX(-1);
+  animation: floatDownUp 5s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  /* Reduce animal animations on mobile */
+  .animal {
+    font-size: 2em;
+    opacity: 0.2;
+  }
+  .animal-5, .animal-6, .animal-7, .animal-8 {
+    display: none; /* Hide some animals on mobile to reduce clutter */
+  }
+  .option-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+  .option-block {
+    padding: 32px 12px 28px 12px;
+    min-width: 180px;
+    font-size: 1.09rem;
+  }
+  .icon {
+    font-size: 2em;
+    margin: 10px 0 0 0;
+  }
+  .main-title {
+    font-size: 1.8rem;
+  }
+  #img-btn-row {
+    gap: 15px;
+  }
+  #image-mode button, #image-mode input[type="file"] {
+    width: 126px;
+    height: 80px;
+    font-size: 0.97em;
+    padding-top: 19px;
+  }
+  #image-mode button span.icon {
+    font-size: 1.6em;
+  }
+  #img-submit-btn {
+    width: 90px;
+    font-size: 1.02em;
+    height: 34px;
+  }
+  /* Feature form responsive */
+  .feature-table {
+    border-spacing: 15px 18px;
+    font-size: 1.0em;
+  }
+  .feature-table td {
+    font-size: 0.85em;
+    padding: 8px 4px;
+  }
+  .feature-table td:first-child {
+    min-width: 120px;
+    padding-right: 15px;
+  }
+  .feature-table input[type="number"],
+  .feature-table input[type="text"],
+  .feature-table select {
+    width: 180px;
+    height: 38px;
+    font-size: 0.85em;
+    padding: 8px 12px;
+  }
+  #feature-submit-btn {
+    width: 110px;
+    height: 42px;
+    font-size: 0.95em;
+  }
+  #feature-result {
+    font-size: 1.1em;
+  }
+  /* Improve form responsive */
+  .improve-table {
+    border-spacing: 15px 18px;
+    font-size: 1.0em;
+  }
+  .improve-table td {
+    font-size: 0.85em;
+    padding: 8px 4px;
+  }
+  .improve-table td:first-child {
+    min-width: 120px;
+    padding-right: 15px;
+  }
+  .improve-table input[type="number"],
+  .improve-table input[type="text"],
+  .improve-table input[type="file"],
+  .improve-table input[name="name"],
+  .improve-table input[name="habitat"],
+  .improve-table input[name="facts"],
+  .improve-table input[name="legs"],
+  .improve-table select {
+    width: 180px !important;
+    height: 38px !important;
+    font-size: 0.85em !important;
+    padding: 8px 12px !important;
+  }
+  .improve-table input[type="file"] {
+    padding: 6px 12px !important;
+  }
+  #improve-submit-btn {
+    width: 110px;
+    height: 42px;
+    font-size: 0.95em;
+  }
+  #improve-result {
+    font-size: 1.1em;
+  }
+  /* Popup responsive */
+  .popup-content {
+    padding: 25px;
+    max-width: 95%;
+  }
+  .popup-body {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .popup-image-container img {
+    width: 150px;
+    height: 150px;
+  }
+  .popup-info {
+    text-align: center;
+  }
+  .popup-content h2 {
+    font-size: 1.5em;
+  }
+  .popup-info h3 {
+    font-size: 1.4em;
+  }
+}
+
+/* TODO: add more jungle animation, vines, animal paw print hover */
